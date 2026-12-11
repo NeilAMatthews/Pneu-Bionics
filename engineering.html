@@ -3,13 +3,12 @@
   <head>
     <meta charset="UTF-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-    <meta name="description" content="Technical analysis and engineering design of the Pneu-Bionics actuator." />
+    <meta name="description" content="Technical analysis and engineering design of the Pneu-SESMA (SESMA 5.0) actuator." />
     <title>Pneu-Bionics | Engineering</title>
     <link rel="stylesheet" href="css/styles.css" />
   </head>
   <body>
     <a class="skip-link" href="#main">Skip to content</a>
-
     <header class="site-header">
       <div class="container nav-wrap">
         <a href="index.html" class="brand">Pneu-Bionics</a>
@@ -26,43 +25,33 @@
           <a href="timeline.html">Timeline</a>        </nav>
       </div>
     </header>
-
     <main id="main">
       <section class="page-header">
         <div class="container">
           <p class="eyebrow">Analysis</p>
           <h1>Technical Analysis &amp; Engineering Design</h1>
-          <p class="lead">A sealed pouch with a scissor-mechanism core, sized so that it assists the knee during sit-to-stand.</p>
+          <p class="lead">A soft negative-pressure actuator with a 3D-printed TPU block skeleton, sized to assist hip and knee extension during sit-to-stand.</p>
         </div>
       </section>
 
       <section class="section">
         <div class="container">
-          <h2 class="section-title">Full actuator</h2>
-          <p>The full actuator is built from six scissor-mechanism modules in a 3 by 2 array, joined by cross-braced links.</p>
-          <figure>
-            <img src="images/diagrams/whole_actuator.png" alt="CAD model of the full actuator: six scissor-mechanism modules in a 3 by 2 array, joined by cross-braced links" style="width:100%;height:auto;" />
-            <figcaption>CAD model of the full actuator assembly.</figcaption>
-          </figure>
-        </div>
-      </section>
-
-      <section class="section">
-        <div class="container">
-          <h2 class="section-title">Modeling assumptions</h2>
+          <h2 class="section-title">System overview</h2>
+          <p>SESMA 5.0 is a soft, wearable exosuit built from four subsystems that work as one closed loop: sensing, control, pneumatic actuation, and power. They are mounted on three body modules (waist, thigh, and calf).</p>
           <ul>
-            <li>The pouch is airtight and does not leak air or pressure.</li>
-            <li>The air inside the sealed pouch behaves as an ideal gas.</li>
-            <li>Height, width, and initial length of the pouch are estimates.</li>
-            <li>The rigid blocks do not deform under pressure.</li>
+            <li><strong>Sensing:</strong> a force-sensitive resistor (FSR) in the seat, an inertial measurement unit (IMU) for thigh and knee motion, and a pressure sensor on the actuator line.</li>
+            <li><strong>Control:</strong> an ESP32-S3 microcontroller that fuses the sensor readings, decides whether the user intends to stand, and commands the pump and valve.</li>
+            <li><strong>Pneumatic actuation:</strong> a miniature vacuum pump, a Lee LHDB0573518H 3-way solenoid valve, polyurethane tubing, and the actuator pouch.</li>
+            <li><strong>Power:</strong> a rechargeable lithium-ion battery feeding 5 V and 3.3 V regulators.</li>
           </ul>
-          <p>The pouch is made of TPU-coated nylon, with heat-welded tabs for reinforcement.</p>
+          <p>In normal use, the pump charges the reservoir to the vacuum level for the selected assistance setting while the user sits. When the sensors agree that a stand has started, the valve opens and the pouch contracts, pulling on a tension cord anchored at the waist and calf to add knee-extension torque. Once the user is standing, the valve vents the pouch so the leg moves freely.</p>
         </div>
       </section>
 
       <section class="section">
         <div class="container">
-          <h2 class="section-title">Design parameters</h2>
+          <h2 class="section-title">Actuator design</h2>
+          <p>The actuator is a heat-sealed vinyl pouch around a 3D-printed skeleton. The rigid PLA blocks act as the vacuum reservoir, and TPU 95A elements provide the compressible sections. Metal key-fob anchors at each end connect the actuator to the knee straps. The alpha prototype used two stages; the beta design moves to three.</p>
           <div class="table-wrap">
             <table>
               <thead>
@@ -72,83 +61,73 @@
                 <tr><td>W</td><td>0.10 m</td><td>Pouch width</td></tr>
                 <tr><td>H</td><td>0.015 m</td><td>Pouch and rigid block height</td></tr>
                 <tr><td>L<sub>0</sub></td><td>0.20 m</td><td>Initial pouch length before compression</td></tr>
-                <tr><td>x<sub>0</sub></td><td>0.010 m</td><td>Initial spring length</td></tr>
-                <tr><td>x<sub>f</sub></td><td>0.005 m</td><td>Final spring length after compression</td></tr>
-                <tr><td>L<sub>n</sub></td><td>0.01 to 0.10 m</td><td>Length of each rigid block (search range)</td></tr>
-                <tr><td>N</td><td>2 to 5</td><td>Number of repeating rigid blocks (search range)</td></tr>
-                <tr><td>k</td><td>1 to 10,000 N/m</td><td>Spring constant (search range)</td></tr>
-                <tr><td>P<sub>atm</sub></td><td>101,325 Pa</td><td>Atmospheric pressure</td></tr>
-                <tr><td>P<sub>max vac</sub></td><td>40,000 Pa</td><td>Maximum gauge vacuum</td></tr>
+                <tr><td>P<sub>max vac</sub></td><td>40 kPa</td><td>Maximum gauge vacuum of the pump</td></tr>
+                <tr><td>P<sub>op</sub></td><td>−40 kPa</td><td>Intended operating gauge pressure</td></tr>
                 <tr><td>r</td><td>0.05 m</td><td>Knee moment arm</td></tr>
-                <tr><td>T</td><td>16 N·m</td><td>Average knee torque for a person with SMA</td></tr>
+                <tr><td>T</td><td>16 N·m</td><td>Baseline peak knee torque (30-year-old man with SMA)</td></tr>
+                <tr><td>Mass</td><td>&lt; 5 kg</td><td>Total device mass target</td></tr>
               </tbody>
             </table>
           </div>
+          <p class="source">The baseline user profile is an average adult with a height of 168.9 cm and a weight of 70.85 kg.</p>
         </div>
       </section>
 
       <section class="section">
         <div class="container">
-          <h2 class="section-title">Model equations</h2>
-          <div class="equations">
-            <div class="eq">
-              <span class="eq-label">Compression</span>
-              <span class="eq-body">Δx = x<sub>0</sub> − x<sub>f</sub></span>
-            </div>
-            <div class="eq">
-              <span class="eq-label">Bag area</span>
-              <span class="eq-body">A = W × H</span>
-            </div>
-            <div class="eq">
-              <span class="eq-label">Reservoir pressure</span>
-              <span class="eq-body">P<sub>init</sub> = P<sub>atm</sub> − P<sub>max vac</sub></span>
-            </div>
-            <div class="eq">
-              <span class="eq-label">Length constraint</span>
-              <span class="eq-body">L<sub>0</sub> ≥ L<sub>n</sub> N + x<sub>0</sub>(N − 1)</span>
-            </div>
-            <div class="eq">
-              <span class="eq-label">Block volume</span>
-              <span class="eq-body">V<sub>B</sub> = <span class="frac"><span>W</span><span>3</span></span> H L<sub>n</sub> &nbsp;&nbsp; V<sub>B,tot</sub> = 2 V<sub>B</sub> N</span>
-            </div>
-            <div class="eq">
-              <span class="eq-label">Initial bag air volume</span>
-              <span class="eq-body">V<sub>bag,init</sub> = L<sub>0</sub> W H − V<sub>B,tot</sub></span>
-            </div>
-            <div class="eq">
-              <span class="eq-label">Equilibrium pressure</span>
-              <span class="eq-body">P<sub>eq</sub> = <span class="frac"><span>P<sub>atm</sub> V<sub>bag,init</sub> + P<sub>init</sub> V<sub>B,tot</sub></span><span>V<sub>bag,init</sub> + V<sub>B,tot</sub></span></span></span>
-            </div>
-            <div class="eq">
-              <span class="eq-label">Gauge pressure and force</span>
-              <span class="eq-body">P<sub>gauge</sub> = P<sub>atm</sub> − P<sub>eq</sub> &nbsp;&nbsp; F<sub>pressure</sub> = P<sub>gauge</sub> A</span>
-            </div>
-            <div class="eq">
-              <span class="eq-label">Spring force</span>
-              <span class="eq-body">F<sub>spring</sub> = k Δx · 2(N − 1)</span>
-            </div>
-            <div class="eq">
-              <span class="eq-label">Net force and torque</span>
-              <span class="eq-body">F<sub>net</sub> = F<sub>pressure</sub> − F<sub>spring</sub> &nbsp;&nbsp; τ = F<sub>net</sub> r</span>
-            </div>
-          </div>
+          <h2 class="section-title">Modeling assumptions</h2>
+          <ul>
+            <li>The pouch is airtight in the model. Testing showed air leaks, which the beta design must fix.</li>
+            <li>The air inside the sealed pouch behaves as an ideal gas.</li>
+            <li>Pouch dimensions and spring stiffness are estimates until measured on the prototype.</li>
+            <li>The rigid blocks do not deform under pressure.</li>
+          </ul>
         </div>
       </section>
 
       <section class="section">
         <div class="container">
           <h2 class="section-title">Optimization results</h2>
-          <p>A MATLAB script searched block lengths, stiffness values, and block counts that fit within the initial pouch length, and kept the combination with the highest torque.</p>
+          <p>A MATLAB model estimates the knee torque each design can produce. It searches the number of repeating blocks (N = 2 to 5) and the spring stiffness (k = 1 to 10,000 N/m), and keeps the combination that gives the highest torque. Torque is divided by the 16 N·m baseline to give the assistance percentage.</p>
           <div class="card-grid">
             <article class="card reveal">
-              <h3>Optimal design</h3>
-              <p><strong>Block length:</strong> 0.095 m<br /><strong>Block count:</strong> 2<br /><strong>Peak torque:</strong> 1.00 N·m<br /><strong>Assistance:</strong> 11.86% of 16 N·m</p>
+              <h3>Preliminary optimum</h3>
+              <p><strong>Peak torque:</strong> 2.54 N·m<br /><strong>Assistance:</strong> 15.83% of 16 N·m<br /><strong>Blocks (N):</strong> 3<br /><strong>Spring stiffness (k):</strong> 1 N/m<br /><strong>Resting spring length:</strong> 0.0367 m<br /><strong>Compressed spring length:</strong> 0.0117 m</p>
             </article>
             <article class="card reveal">
-              <h3>Pouch volumes</h3>
-              <p><strong>Initial volume (V0):</strong> 0.000300 m³<br /><strong>Compressed volume (Vc):</strong> 0.000293 m³<br /><strong>Initial air volume:</strong> 0.000110 m³<br /><strong>Rigid block volume:</strong> 0.000190 m³</p>
+              <h3>Updated optimum (after compression test)</h3>
+              <p>Using the measured knee compression of 7.325 cm, the optimum barely changes: <strong>2.53 N·m</strong> and <strong>15.83%</strong> at N = 3 and k = 1 N/m, with a resting spring length of 0.0483 m.</p>
             </article>
           </div>
+          <p>The 15.83% result is above the 10–15% assistance target. Because the model assumes values that have not yet been measured, it is a first-order feasibility estimate, not a prediction of real performance.</p>
+        </div>
+      </section>
+
+      <section class="section">
+        <div class="container">
+          <h2 class="section-title">Alpha prototype testing</h2>
+          <p>The alpha prototype is a proof of concept. It tests the mechanics only, with a manual vacuum pump in place of the integrated pneumatic system.</p>
+          <ul>
+            <li><strong>Pump test:</strong> at −40.6 kPa (12 inHg), the actuator contracted about 35 mm and held that shape for several seconds. Minor air leaks were seen at the tubing seal, the key-fob punctures, and the pump connection.</li>
+            <li><strong>Instron force test:</strong> peak pulling force was 22 N at the start. Force fell to 17.7 N within three seconds (about 80.5% retained) and to 5.4 N after about 20 seconds, when the gauge reached atmospheric pressure. The leaks are the main cause.</li>
+            <li><strong>Knee compression:</strong> across 10 trials per leg by the team, the average knee compression was 7.325 cm (SD 0.646 cm).</li>
+          </ul>
+          <div class="table-wrap">
+            <table>
+              <thead>
+                <tr><th>Parameter</th><th>Analytical prediction</th><th>Experimental result</th></tr>
+              </thead>
+              <tbody>
+                <tr><td>Operating gauge pressure</td><td>−40 kPa</td><td>−40.6 kPa</td></tr>
+                <tr><td>Maximum actuator contraction</td><td>35.07 mm</td><td>35 mm</td></tr>
+                <tr><td>Maximum axial force</td><td>50.69 N</td><td>22 N</td></tr>
+                <tr><td>Estimated knee extension torque</td><td>2.53 N·m</td><td>1.10 N·m</td></tr>
+                <tr><td>Estimated assistance</td><td>15.83%</td><td>6.88%</td></tr>
+                <tr><td>Time for vacuum to dissipate</td><td>Not established</td><td>20 s</td></tr>
+              </tbody>
+            </table>
+          </div>
+          <p>The alpha prototype's estimated assistance of 6.88% is below the 10–15% target. The team attributes the gap to differences between the assumed model parameters and the real prototype (geometry, spring stiffness, and pressure conditions), plus the leaks noted above.</p>
         </div>
       </section>
 
@@ -156,45 +135,48 @@
         <div class="container">
           <h2 class="section-title">Checking against the requirements</h2>
           <ul>
-            <li><strong>Cost:</strong> the requirement is a manufacturing cost under $200. The team is aiming for a device cost of about $200. See the <a href="budget.html">budget</a>.</li>
-            <li><strong>Mass</strong> must be under 5 kg.</li>
-            <li><strong>Assistance:</strong> the optimized design gives 1.90 N·m, 11.86% of the average knee torque, while leaving the user's own muscles engaged.</li>
+            <li><strong>Cost:</strong> the alpha prototype's purchased materials totaled $143.42, and the prorated material cost of one prototype was $11.09. Both are under the $200 unit target. See the <a href="budget.html">budget</a>.</li>
+            <li><strong>Mass:</strong> under 5 kg is the target. The total mass has not yet been measured on a built device.</li>
+            <li><strong>Assistance:</strong> 6.88% measured on the alpha, against a 10–15% target. Not yet met; the beta design is intended to close the gap.</li>
+            <li><strong>Safety:</strong> the actuator must withstand −60 kPa without collapsing onto the user. This has not yet been tested.</li>
+            <li><strong>Air retention:</strong> the alpha lost most of its force within 20 seconds. Fixing the seals is the main beta task.</li>
           </ul>
         </div>
       </section>
+
       <section class="section">
         <div class="container">
-          <h2 class="section-title">Force modeling</h2>
-          <p>The MATLAB sweep below shows how actuator force changes with block length, spring stiffness, and number of modules. Colour indicates force magnitude. The optimal design used a 0.095 m block length and 2 modules.</p>
-          <figure>
-            <img src="images/matlab_plots/actuator_vs_force.png" alt="3D plot of actuator force contours against block length, spring stiffness, and number of modules" style="width:100%;height:auto;" />
-            <figcaption>Actuator force across block length, spring stiffness, and module count (MATLAB).</figcaption>
-          </figure>
+          <h2 class="section-title">Beta design changes</h2>
+          <p>The beta prototype is planned as three stages, with six rigid PLA reservoirs and four TPU spring elements. The updated optimization gives a required total displacement of 73.25 mm, so the alpha's 35 mm stroke is not enough on its own.</p>
+          <ul>
+            <li>More uniform heat seals around the tubing, and reinforced key-fob attachments, to reduce leaks.</li>
+            <li>Measured stiffness of the TPU spring elements, since the 1 N/m optimum is at the edge of the range and may be hard to achieve.</li>
+            <li>Integration of the selected miniature vacuum pump and an electronic pressure sensor, to record force and pressure together.</li>
+            <li>Repeated Instron tests to check force, stroke, airtightness, and consistency over cycles.</li>
+          </ul>
         </div>
       </section>
 
       <section class="section">
         <div class="container">
           <h2 class="section-title">Control system design</h2>
-          <p>An ESP32-S3 microcontroller reads pressure, force, and motion sensors, and drives a pneumatic pump and solenoid valve to fill and vent the actuator.</p>
+          <p>The ESP32-S3 reads the FSR, IMU, and pressure sensor, and drives a miniature vacuum pump and a 3-way solenoid valve to pull the pouch down and vent it to the atmosphere. A safety monitor runs on every loop, independent of intent detection, and can vent the actuator on excessive vacuum, sudden loss of vacuum, sensor failure, or low battery.</p>
           <figure>
             <img src="images/diagrams/electrical_diagram.png" alt="Electrical block diagram: 6V battery, DC-DC converter, voltage regulators, ESP32-S3 controller, sensors, pneumatic pump, solenoid valve, and actuator" style="width:100%;height:auto;" />
             <figcaption>Electrical design: power, sensing, control, and pneumatic drive.</figcaption>
           </figure>
           <figure>
-            <img src="images/diagrams/software_chart.png" alt="Flowchart of the sit-to-stand intent classifier, which runs every 10 ms and decides when the wearer intends to stand" style="width:100%;height:auto;" />
-            <figcaption>Sit-to-stand intent classifier. The control loop runs every 10 ms, detects when the wearer intends to stand, and ramps knee assist torque up to 5 N·m.</figcaption>
+            <img src="images/diagrams/software_chart.png" alt="Flowchart of the sit-to-stand intent classifier, which decides when the wearer intends to stand" style="width:100%;height:auto;" />
+            <figcaption>Sit-to-stand intent flowchart. The seat must be loaded for at least one second, and the seat must unload while the IMU shows forward lean or thigh motion. Both must hold for several samples before the valve opens. The target is 200 ms from intent to valve opening.</figcaption>
           </figure>
         </div>
       </section>
     </main>
-
     <footer class="site-footer">
       <div class="container footer-inner">
         <p>&copy; <span data-year></span> Pneu-Bionics Senior Design Team</p>
       </div>
     </footer>
-
     <script src="js/main.js"></script>
   </body>
 </html>

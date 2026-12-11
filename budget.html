@@ -3,13 +3,12 @@
   <head>
     <meta charset="UTF-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-    <meta name="description" content="Bill of materials and budget for the Pneu-Bionics project." />
+    <meta name="description" content="Bill of materials and budget for the Pneu-Bionics (SESMA 5.0) project." />
     <title>Pneu-Bionics | Budget</title>
     <link rel="stylesheet" href="css/styles.css" />
   </head>
   <body>
     <a class="skip-link" href="#main">Skip to content</a>
-
     <header class="site-header">
       <div class="container nav-wrap">
         <a href="index.html" class="brand">Pneu-Bionics</a>
@@ -26,55 +25,81 @@
           <a href="timeline.html">Timeline</a>        </nav>
       </div>
     </header>
-
     <main id="main">
       <section class="page-header">
         <div class="container">
           <p class="eyebrow">Resources</p>
           <h1>Budget &amp; Bill of Materials</h1>
-          <p class="lead">Project funding and the cost of the device itself.</p>
+          <p class="lead">Project funding, what the alpha prototype has cost so far, and the cost of the device itself.</p>
         </div>
       </section>
-
       <section class="section">
         <div class="container">
           <h2 class="section-title">Budget</h2>
           <div class="card-grid">
             <article class="card reveal">
               <h3>Project budget</h3>
-              <p><strong>$750</strong> total for the project.</p>
+              <p><strong>$700</strong> from Stevens Institute of Technology, plus access to on-campus fabrication labs, 3D printers, and shared workspaces.</p>
             </article>
             <article class="card reveal">
               <h3>Device target</h3>
-              <p>About <strong>$200</strong> for the device itself. The design requirement is a manufacturing cost under $200.</p>
+              <p>Unit manufacturing cost under <strong>$200</strong>, a design requirement.</p>
+            </article>
+            <article class="card reveal">
+              <h3>Alpha prototype spend</h3>
+              <p><strong>$143.42</strong> in purchased materials and components. The prorated material cost of one prototype is <strong>$11.09</strong>.</p>
             </article>
           </div>
         </div>
       </section>
-
       <section class="section">
         <div class="container">
           <h2 class="section-title">Bill of materials</h2>
+          <p>Purchased parts for the alpha prototype. The pump, valves, and electronics are not in the purchased total; the report lists them as reusable across iterations.</p>
           <div class="table-wrap">
             <table>
               <thead>
-                <tr><th>Item</th><th>Qty</th><th>Unit cost</th><th>Total</th><th>Supplier</th></tr>
+                <tr><th>Item</th><th>Use</th><th>Qty</th><th>Unit cost</th><th>Total</th><th>Supplier</th></tr>
               </thead>
               <tbody>
-                <tr><td colspan="5">Parts list in progress.</td></tr>
+                <tr><td>Vinyl sheets (12 ct)</td><td>Vacuum bag for the actuator</td><td>1</td><td>$18.00</td><td>$18.00</td><td>Amazon</td></tr>
+                <tr><td>Clover Mini Iron II</td><td>Heat-seals the vacuum bag</td><td>1</td><td>$36.67</td><td>$36.67</td><td>Amazon</td></tr>
+                <tr><td>Bambu Lab TPU 95A filament</td><td>Internal TPU structure</td><td>1</td><td>$41.99</td><td>$41.99</td><td>Bambu Lab</td></tr>
+                <tr><td>Bambu Lab PLA Basic filament</td><td>Rigid reservoirs</td><td>1</td><td>$14.99</td><td>$14.99</td><td>Bambu Lab</td></tr>
+                <tr><td>Polyurethane external tubing (5 mm ID)</td><td>Vacuum line to the pump</td><td>1</td><td>$12.99</td><td>$12.99</td><td>Amazon</td></tr>
+                <tr><td>Adjustable knee straps</td><td>Fabric brace</td><td>1</td><td>$8.79</td><td>$8.79</td><td>Amazon</td></tr>
+                <tr><td>Key fob hardware (50 ct)</td><td>Actuator attachment points to knee straps</td><td>1</td><td>$9.99</td><td>$9.99</td><td>Amazon</td></tr>
+                <tr><td>Lee LHDB0573518H 3-way solenoid valve</td><td>Pneumatic control</td><td>2</td><td>$5.00</td><td>Not in purchased total</td><td>theleeco.com</td></tr>
+                <tr><td>Lee UHPB5200000A vacuum pump</td><td>Pneumatic source</td><td>1</td><td>Quote</td><td>Not in purchased total</td><td>theleeco.com</td></tr>
+              </tbody>
+            </table>
+          </div>
+        </div>
+      </section>
+      <section class="section">
+        <div class="container">
+          <h2 class="section-title">Cost of each new prototype</h2>
+          <p>Only the TPU, PLA, and vinyl are used up each time. The iron, knee straps, key fobs, tubing, pump, valves, and electronics are reused, so later mechanical revisions cost little.</p>
+          <div class="table-wrap">
+            <table>
+              <thead>
+                <tr><th>Material</th><th>Cost per iteration</th></tr>
+              </thead>
+              <tbody>
+                <tr><td>TPU 95A (about 50 g per print)</td><td>$2.10</td></tr>
+                <tr><td>PLA (about 50 g per print)</td><td>$0.75</td></tr>
+                <tr><td>Vinyl sheet</td><td>$1.50</td></tr>
               </tbody>
             </table>
           </div>
         </div>
       </section>
     </main>
-
     <footer class="site-footer">
       <div class="container footer-inner">
         <p>&copy; <span data-year></span> Pneu-Bionics Senior Design Team</p>
       </div>
     </footer>
-
     <script src="js/main.js"></script>
   </body>
 </html>
